@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mukgowi - Ugandan & Luganda Movies</title>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Theme Colors: Blue, Black, Pink */
+    :root {
+      --bg-color: #080a12;
+      --card-bg: #121629;
+      --primary-blue: #0088ff;
+      --accent-pink: #ff007f;
+      --surface-dark: #191e36;
+      --text-color: #ffffff;
+      --text-muted: #a0a8c0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      padding-bottom: 50px;
+    }
+
+    /* Header & Navigation */
+    header {
+      background: linear-gradient(180deg, #000000, rgba(8, 10, 18, 0.95));
+      padding: 12px 25px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 2px solid var(--accent-pink);
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--primary-blue);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .logo span {
+      color: var(--accent-pink);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    nav {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 5px;
+      scrollbar-width: thin;
+    }
+
+    nav::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    nav::-webkit-scrollbar-thumb {
+      background: var(--accent-pink);
+    }
+
+    nav a {
+      color: var(--text-color);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      white-space: nowrap;
+      transition: 0.3s;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    nav a:hover, nav a.active {
+      background: var(--accent-pink);
+      color: #fff;
+      box-shadow: 0 0 10px rgba(255, 0, 127, 0.5);
+    }
+
+    .btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 12px;
+      transition: 0.3s;
+    }
+
+    .btn-pink {
+      background-color: var(--accent-pink);
+      color: #fff;
+    }
+
+    .btn-pink:hover {
+      background-color: #d00067;
+      box-shadow: 0 0 8px var(--accent-pink);
+    }
+
+    .btn-blue {
+      background-color: var(--primary-blue);
+      color: #fff;
+    }
+
+    .btn-blue:hover {
+      background-color: #0066cc;
+      box-shadow: 0 0 8px var(--primary-blue);
+    }
+
+    .admin-icon-btn {
+      background: var(--surface-dark);
+      color: var(--primary-blue);
+      border: 1px solid var(--primary-blue);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    /* User Profile Display */
+    .user-profile {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-dark);
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--primary-blue);
+    }
+
+    .user-profile img {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--accent-pink);
+    }
+
+    .user-info {
+      font-size: 11px;
+      line-height: 1.2;
+    }
+
+    .user-info .email {
+      color: var(--text-muted);
+      font-size: 10px;
+    }
+
+    /* Notification Bell */
+    .notif-btn {
+      position: relative;
+      cursor: pointer;
+      color: var(--primary-blue);
+      font-size: 18px;
+    }
+
+    .notif-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background: var(--accent-pink);
+      color: white;
+      font-size: 9px;
+      border-radius: 50%;
+      padding: 2px 5px;
+    }
+
+    /* Hero Slideshow (8 Slides) */
+    .slider-container {
+      position: relative;
+      width: 100%;
+      height: 380px;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 0.8s ease-in-out;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .slide.active {
+      opacity: 1;
+    }
+
+    .slide-caption {
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.95));
+      width: 100%;
+      padding: 25px;
+    }
+
+    .slide-caption h2 {
+      color: var(--primary-blue);
+      font-size: 24px;
+      margin-bottom: 5px;
+    }
+
+    .slide-caption p {
+      font-size: 13px;
+      color: #ddd;
+    }
+
+    /* Main Layout Container */
+    .container {
+      max-width: 1300px;
+      margin: 20px auto;
+      padding: 0 15px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      margin: 20px 0 12px 0;
+      border-left: 4px solid var(--accent-pink);
+      padding-left: 10px;
+      color: var(--primary-blue);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Search & VJ Selector Filter */
+    .vj-filter {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 20px;
+      padding-bottom: 5px;
+    }
+
+    .vj-btn {
+      background-color: var(--card-bg);
+      color: var(--text-color);
+      border: 1px solid rgba(0, 136, 255, 0.3);
+      padding: 6px 14px;
+      border-radius: 15px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-size: 12px;
+    }
+
+    .vj-btn.active {
+      background-color: var(--primary-blue);
+      border-color: var(--primary-blue);
+    }
+
+    /* Subscription Limit Banner */
+    .sub-banner {
+      display: none;
+      background: linear-gradient(90deg, #ff007f, #0088ff);
+      color: white;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      text-align: center;
+      border: 2px solid white;
+    }
+
+    /* Movie Grid Catalog */
+    .movie-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 15px;
+    }
+
+    .movie-card {
+      background-color: var(--card-bg);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: transform 0.2s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .movie-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-pink);
+    }
+
+    .movie-poster {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      background: #000;
+    }
+
+    .movie-details {
+      padding: 10px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .movie-title {
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .movie-vj {
+      font-size: 11px;
+      color: var(--accent-pink);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .movie-type {
+      font-size: 9px;
+      background: rgba(0, 136, 255, 0.2);
+      color: var(--primary-blue);
+      padding: 2px 5px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 8px;
+      width: fit-content;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 5px;
+    }
+
+    .card-btn {
+      flex: 1;
+      padding: 5px;
+      font-size: 10px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .share-btn {
+      background: transparent;
+      border: 1px solid var(--primary-blue);
+      color: var(--primary-blue);
+      font-size: 10px;
+      padding: 4px;
+      border-radius: 4px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    /* Floating WhatsApp Icon */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #25d366;
+      color: white;
+      border-radius: 50px;
+      width: 52px;
+      height: 52px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 28px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      z-index: 1000;
+      cursor: pointer;
+    }
+
+    /* Modals */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.85);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background-color: var(--card-bg);
+      padding: 25px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 420px;
+      border: 1px solid var(--accent-pink);
+      position: relative;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 20px;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    /* External Links Footer */
+    .external-links {
+      margin-top: 40px;
+      background-color: var(--card-bg);
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      border-top: 1px solid var(--primary-blue);
+    }
+
+    .external-links a {
+      color: var(--primary-blue);
+      margin: 0 10px;
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .external-links a:hover {
+      color: var(--accent-pink);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 9px;
+      margin: 8px 0;
+      background-color: #080a12;
+      border: 1px solid #333;
+      color: #fff;
+      border-radius: 6px;
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header>
+    <div class="top-bar">
+      <div class="logo">Mukgowi<span>Movies</span></div>
+
+      <div class="header-actions">
+        <!-- Admin Icon -->
+        <button class="admin-icon-btn" onclick="openModal('adminModal')" title="Administrator Portal">
+          <i class="fa fa-user-shield"></i>
+        </button>
+
+        <!-- Notification Bell Icon -->
+        <div class="notif-btn" onclick="openModal('notifModal')">
+          <i class="fa fa-bell"></i>
+          <span class="notif-badge" id="notifBadge">1</span>
+        </div>
+
+        <!-- User Profile Component -->
+        <div class="user-profile" id="userProfile">
+          <img src="https://via.placeholder.com/30/ff007f/ffffff?text=U" id="userImg" alt="Profile">
+          <div class="user-info">
+            <div id="userName" style="font-weight: bold;">User Name</div>
+            <div class="email" id="userEmail">user@gmail.com</div>
+          </div>
+          <button class="btn btn-pink" style="padding: 3px 8px; font-size: 10px;" onclick="logout()">Logout</button>
+        </div>
+
+        <button class="btn btn-blue" id="loginBtn" onclick="openModal('authModal')">Login / Register</button>
+      </div>
+    </div>
+
+    <!-- Navigation Bar Tabs -->
+    <nav>
+      <a href="#" class="active" onclick="filterCategory('All')"><i class="fa fa-home"></i> Home</a>
+      <a href="#" onclick="openModal('searchModal')"><i class="fa fa-search"></i> Search</a>
+      <a href="#" onclick="filterCategory('Comedy')">Comedy</a>
+      <a href="#" onclick="filterCategory('Series')">Series</a>
+      <a href="#" onclick="filterCategory('Action')">Action</a>
+      <a href="#" onclick="filterCategory('Adventure')">Adventure</a>
+      <a href="#" onclick="filterCategory('Psychology')">Psychology</a>
+      <a href="#" onclick="filterCategory('Sci-Fi')">Sci-Fi</a>
+      <a href="#" onclick="filterCategory('Thriller')">Thriller</a>
+      <a href="#" onclick="openModal('watchlistModal')"><i class="fa fa-bookmark"></i> Watchlist</a>
+    </nav>
+  </header>
+
+  <!-- Hero Slideshow (8 Ugandan Adventure & Scenery Slides) -->
+  <div class="slider-container">
+    <div class="slide active" style="background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1200&q=80');">
+      <div class="slide-caption">
+        <h2>1. Murchison Waterfalls Adventure</h2>
+        <p>Experience the majestic force of the Nile rushing through a tight gorge.</p>
+      </div>
+    </div>
+    <div class="slide" style="background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1200&q=80');">
+      <div class="slide-caption">
+        <h2>2. Ugandan Wildlife Safari</h2>
+        <p>Discover tree-climbing lions, wild elephants, and rich fauna in Uganda.</p>
+      </div>
+    </div>
+    <div class="slide" style="background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=1200&q=80');">
+      <div class="slide-caption">
+        <h2>3. Ugandan Local People & Culture</h2>
+        <p>Celebrating warm African hospitality, music, and local lifestyle.</p>
+      </div>
+    </div>
+    <div class="slide" style="background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80');">
+      <div class="slide-caption">
+        <h2>4. Sipi Waterfalls</h2>
+        <p>Breathtaking cascading waterfalls located near Mount Elgon.</p>
+      </div>
+    </div>
+    <div class="slide" style="background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1200&q=80');">
+      <div class="slide-caption">
+        <h2>5. Mountain Gorilla Tracking</h2>
+        <p>Trek through the dense tropical rainforest sanctuaries of Bwindi.</p>
+      </div>
+    </div>
+    <div class="slide" style="background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=80');">
+      <div class="slide-caption">
+        <h2>6. Serene Lake Bunyonyi</h2>
+        <p>Unwind at Africa's deep, peaceful lake filled with scenic green islands.</p>
+      </div>
+    </div>
+    <div class="slide" style="background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1534567153574-2b12153a87f0?auto=format&fit=crop&w=1200&q=80');">
+      <div class="slide-caption">
+        <h2>7. Rwenzori Snow-Capped Peaks</h2>
+        <p>Explore the legendary Mountains of the Moon in Western Uganda.</p>
+      </div>
+    </div>
+    <div class="slide" style="background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&q=80');">
+      <div class="slide-caption">
+        <h2>8. Pearl of Africa Scenery</h2>
+        <p>Discover picturesque landscapes, rivers, and traditions across Uganda.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- Exceeded 20GB Limit Warning Banner -->
+    <div class="sub-banner" id="subBanner">
+      <h3><i class="fa fa-lock"></i> Free Download Storage Limit Reached (20GB Exceeded)</h3>
+      <p style="margin: 5px 0;">You have downloaded over 20 movies (20GB). Free downloads are paused for 12 hours.</p>
+      <p>Subscribe for unlimited downloads: <strong>UGX 1,500 / Month</strong></p>
+    </div>
+
+    <!-- Ugandan VJs Selector -->
+    <div class="section-title">
+      <span>Filter by Ugandan VJ</span>
+    </div>
+    <div class="vj-filter">
+      <button class="vj-btn active" onclick="filterVJ('All')">All Movies</button>
+      <button class="vj-btn" onclick="filterVJ('VJ Junior')">VJ Junior</button>
+      <button class="vj-btn" onclick="filterVJ('VJ Emmie')">VJ Emmie</button>
+      <button class="vj-btn" onclick="filterVJ('VJ Ice P')">VJ Ice P</button>
+      <button class="vj-btn" onclick="filterVJ('VJ Mark')">VJ Mark</button>
+      <button class="vj-btn" onclick="filterVJ('VJ Jingo')">VJ Jingo</button>
+      <button class="vj-btn" onclick="filterVJ('VJ Cox')">VJ Cox</button>
+      <button class="vj-btn" onclick="filterVJ('Non-Translated')">Non-Translated</button>
+    </div>
+
+    <!-- Home Movie Catalog Grid -->
+    <div class="section-title">
+      <span id="catalogHeading">Luganda & Non-Translated Movies</span>
+      <span style="font-size: 11px; color: var(--text-muted);" id="dataUsageDisplay">Downloaded: 0 / 20 GB (1GB per movie)</span>
+    </div>
+    <div class="movie-grid" id="movieGrid">
+      <!-- Populated via JS -->
+    </div>
+
+    <!-- Other Free Movie Platforms -->
+    <div class="external-links">
+      <h3>Other Free Movie Websites</h3>
+      <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 10px;">Check out partners & streaming links:</p>
+      <a href="https://www.youtube.com" target="_blank"><i class="fa-brands fa-youtube"></i> YouTube Movies</a>
+      <a href="https://archive.org" target="_blank"><i class="fa fa-database"></i> Internet Archive</a>
+      <a href="https://tubitv.com" target="_blank"><i class="fa fa-tv"></i> Tubi TV</a>
+      <a href="https://vimeo.com" target="_blank"><i class="fa-brands fa-vimeo"></i> Vimeo Free</a>
+    </div>
+
+  </div>
+
+  <!-- Floating WhatsApp Contact Icon -->
+  <div class="whatsapp-float" onclick="openModal('whatsappModal')" title="Contact Admin">
+    <i class="fa-brands fa-whatsapp"></i>
+  </div>
+
+  <!-- Auth Modal (Google & Create New Account) -->
+  <div class="modal" id="authModal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('authModal')">&times;</span>
+      <h3 style="color: var(--primary-blue); margin-bottom: 15px;">Login / Register on Mukgowi</h3>
+      <button class="btn btn-blue" style="width:100%; margin-bottom:12px; padding:10px;" onclick="googleAuth()">
+        <i class="fa-brands fa-google"></i> Sign in with Google
+      </button>
+      <div style="text-align: center; font-size: 11px; color: var(--text-muted); margin-bottom: 10px;">OR CREATE NEW ACCOUNT</div>
+      <form onsubmit="handleAccountCreate(event)">
+        <input type="text" placeholder="Full Name" required class="form-control">
+        <input type="email" id="authEmail" placeholder="Email Address" required class="form-control">
+        <input type="password" placeholder="Password" required class="form-control">
+        <button type="submit" class="btn btn-pink" style="width:100%; margin-top:8px; padding:10px;">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="modal" id="searchModal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('searchModal')">&times;</span>
+      <h3 style="color: var(--primary-blue); margin-bottom: 10px;"><i class="fa fa-search"></i> Search Movies</h3>
+      <input type="text" id="searchInput" placeholder="Search title or VJ name..." class="form-control" onkeyup="executeSearch()">
+      <div id="searchResults" style="margin-top: 10px; font-size: 12px; max-height: 200px; overflow-y: auto;"></div>
+    </div>
+  </div>
+
+  <!-- Admin Upload Modal (Administrator Upload & Market Auto Sync) -->
+  <div class="modal" id="adminModal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('adminModal')">&times;</span>
+      <h3 style="color: var(--accent-pink); margin-bottom: 5px;"><i class="fa fa-lock"></i> Admin Upload Portal</h3>
+      <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 12px;">Only administrators can sync new movies onto the market.</p>
+      <form onsubmit="adminSyncMovie(event)">
+        <input type="text" id="adminTitle" placeholder="Movie Title" required class="form-control">
+        <select id="adminCategory" class="form-control">
+          <option value="Action">Action</option>
+          <option value="Comedy">Comedy</option>
+          <option value="Series">Series</option>
+          <option value="Adventure">Adventure</option>
+          <option value="Psychology">Psychology</option>
+          <option value="Sci-Fi">Sci-Fi</option>
+          <option value="Thriller">Thriller</option>
+        </select>
+        <select id="adminVj" class="form-control">
+          <option value="VJ Junior">VJ Junior</option>
+          <option value="VJ Emmie">VJ Emmie</option>
+          <option value="VJ Ice P">VJ Ice P</option>
+          <option value="VJ Mark">VJ Mark</option>
+          <option value="VJ Jingo">VJ Jingo</option>
+          <option value="VJ Cox">VJ Cox</option>
+          <option value="Non-Translated">Non-Translated</option>
+        </select>
+        <select id="adminType" class="form-control">
+          <option value="Luganda Translated">Luganda Translated</option>
+          <option value="Non-Translated">Non-Translated</option>
+        </select>
+        <input type="url" id="adminPoster" placeholder="Poster Image URL" class="form-control">
+        <button type="submit" class="btn btn-pink" style="width:100%; margin-top:10px; padding:10px;">Automatically Sync Movie</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- WhatsApp Message Modal (Contacts Hidden) -->
+  <div class="modal" id="whatsappModal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('whatsappModal')">&times;</span>
+      <h3 style="color: #25d366; margin-bottom: 8px;"><i class="fa-brands fa-whatsapp"></i> Send WhatsApp Message</h3>
+      <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 12px;">Messages send directly to the site administrator.</p>
+      <textarea id="waMsg" placeholder="Type your message here..." class="form-control" style="height: 80px;"></textarea>
+      <button class="btn btn-pink" style="width:100%; margin-top:8px;" onclick="sendWhatsApp()">Send Message</button>
+    </div>
+  </div>
+
+  <!-- Notification Modal (Contacts Hidden) -->
+  <div class="modal" id="notifModal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('notifModal')">&times;</span>
+      <h3 style="color: var(--primary-blue); margin-bottom: 10px;"><i class="fa fa-bell"></i> Notification Tab</h3>
+      <div style="font-size: 12px; background: #080a12; padding: 12px; border-radius: 6px; border-left: 3px solid var(--accent-pink);">
+        <strong>System Admin Dispatch:</strong>
+        <p style="margin-top:4px; color: var(--text-muted);">Welcome to Mukgowi Movies! Contact details are securely hidden. Send messages using WhatsApp icon to reach admin notification tab.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Watchlist Modal -->
+  <div class="modal" id="watchlistModal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('watchlistModal')">&times;</span>
+      <h3 style="color: var(--accent-pink); margin-bottom: 10px;"><i class="fa fa-bookmark"></i> My Watchlist</h3>
+      <div id="watchlistItems" style="font-size: 12px; color: var(--text-muted);">
+        No saved movies in your watchlist yet.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Hidden Contact internally stored
+    const hiddenAdminContact = "0776106240";
+
+    // 20GB limit tracking (1GB per movie download)
+    let downloadedGB = 0;
+    let limitExceeded = false;
+    let resetTimer = null;
+
+    // VJs & Categories
+    const vjs = ["VJ Junior", "VJ Emmie", "VJ Ice P", "VJ Mark", "VJ Jingo", "VJ Cox", "Non-Translated"];
+    const genres = ["Action", "Comedy", "Series", "Adventure", "Psychology", "Sci-Fi", "Thriller"];
+
+    // Movies Database with Posters
+    let movieDatabase = [
+      { id: 1, title: "Action Commander", vj: "VJ Junior", category: "Action", type: "Luganda Translated", poster: "https://via.placeholder.com/200x260/121629/ff007f?text=Action+Commander" },
+      { id: 2, title: "Kampala Night Secrets", vj: "VJ Emmie", category: "Thriller", type: "Luganda Translated", poster: "https://via.placeholder.com/200x260/121629/0088ff?text=Kampala+Secrets" },
+      { id: 3, title: "Cyber Mind", vj: "VJ Ice P", category: "Sci-Fi", type: "Luganda Translated", poster: "https://via.placeholder.com/200x260/121629/ff007f?text=Cyber+Mind" },
+      { id: 4, title: "Laugh In Kampala", vj: "VJ Mark", category: "Comedy", type: "Luganda Translated", poster: "https://via.placeholder.com/200x260/121629/0088ff?text=Laugh+Kampala" },
+      { id: 5, title: "The Nile Quest", vj: "VJ Jingo", category: "Adventure", type: "Luganda Translated", poster: "https://via.placeholder.com/200x260/121629/ff007f?text=Nile+Quest" },
+      { id: 6, title: "Psychological Shadow", vj: "VJ Cox", category: "Psychology", type: "Luganda Translated", poster: "https://via.placeholder.com/200x260/121629/0088ff?text=Psycho+Shadow" },
+      { id: 7, title: "Kingdom Dynasty Season 1", vj: "VJ Junior", category: "Series", type: "Luganda Translated", poster: "https://via.placeholder.com/200x260/121629/ff007f?text=Kingdom+Dynasty" },
+      { id: 8, title: "Original English Warfare", vj: "Non-Translated", category: "Action", type: "Non-Translated", poster: "https://via.placeholder.com/200x260/121629/0088ff?text=English+Warfare" },
+      { id: 9, title: "Jinja Rapids Heist", vj: "VJ Emmie", category: "Action", type: "Luganda Translated", poster: "https://via.placeholder.com/200x260/121629/ff007f?text=Jinja+Heist" },
+      { id: 10, title: "Sci-Fi Galaxy", vj: "VJ Ice P", category: "Sci-Fi", type: "Luganda Translated", poster: "https://via.placeholder.com/200x260/121629/0088ff?text=Sci-Fi+Galaxy" }
+    ];
+
+    // Slideshow Carousel Logic (8 Slides)
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    setInterval(() => {
+      slides[currentSlide].classList.remove('active');
+      currentSlide = (currentSlide + 1) % slides.length;
+      slides[currentSlide].classList.add('active');
+    }, 4000);
+
+    // Modal Control
+    function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+    function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+    // Authentication Handlers
+    function googleAuth() {
+      loginUser("Ugandan Streamer", "user.google@gmail.com", "https://via.placeholder.com/30/0088ff/ffffff?text=G");
+      closeModal('authModal');
+    }
+
+    function handleAccountCreate(e) {
+      e.preventDefault();
+      const email = document.getElementById('authEmail').value;
+      loginUser(email.split('@')[0], email, "https://via.placeholder.com/30/ff007f/ffffff?text=U");
+      closeModal('authModal');
+    }
+
+    function loginUser(name, email, img) {
+      document.getElementById('userName').innerText = name;
+      document.getElementById('userEmail').innerText = email;
+      document.getElementById('userImg').src = img;
+      document.getElementById('loginBtn').style.display = 'none';
+      document.getElementById('userProfile').style.display = 'flex';
+    }
+
+    function logout() {
+      document.getElementById('loginBtn').style.display = 'block';
+      document.getElementById('userProfile').style.display = 'none';
+    }
+
+    // Render Movie Grid
+    function renderCatalog(items) {
+      const grid = document.getElementById('movieGrid');
+      grid.innerHTML = '';
+
+      items.forEach(movie => {
+        const card = document.createElement('div');
+        card.className = 'movie-card';
+        card.innerHTML = `
+          <img src="${movie.poster}" class="movie-poster" alt="${movie.title}">
+          <div class="movie-details">
+            <div>
+              <div class="movie-title">${movie.title}</div>
+              <div class="movie-vj"><i class="fa fa-microphone"></i> ${movie.vj}</div>
+              <div class="movie-type">${movie.type} | ${movie.category}</div>
+            </div>
+            <div>
+              <div class="card-actions">
+                <button class="card-btn btn-blue" onclick="watchMovie('${movie.title}', 'online')"><i class="fa fa-play"></i> Watch Online</button>
+                <button class="card-btn btn-pink" onclick="watchMovie('${movie.title}', 'offline')"><i class="fa fa-download"></i> Download 1GB</button>
+              </div>
+              <button class="share-btn" onclick="shareWebsite('${movie.title}')"><i class="fa fa-share-alt"></i> Share Web</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // VJ & Category Filtering
+    function filterVJ(vj) {
+      document.querySelectorAll('.vj-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+      if (vj === 'All') {
+        renderCatalog(movieDatabase);
+      } else {
+        renderCatalog(movieDatabase.filter(m => m.vj === vj));
+      }
+    }
+
+    function filterCategory(cat) {
+      if (cat === 'All') {
+        renderCatalog(movieDatabase);
+        document.getElementById('catalogHeading').innerText = "Luganda & Non-Translated Movies";
+      } else {
+        const filtered = movieDatabase.filter(m => m.category.toLowerCase() === cat.toLowerCase());
+        renderCatalog(filtered);
+        document.getElementById('catalogHeading').innerText = `${cat} Movies (${filtered.length})`;
+      }
+    }
+
+    // Search Engine
+    function executeSearch() {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      const resultsContainer = document.getElementById('searchResults');
+      if (!query) {
+        resultsContainer.innerHTML = '';
+        return;
+      }
+
+      const matches = movieDatabase.filter(m =>
+        m.title.toLowerCase().includes(query) ||
+        m.vj.toLowerCase().includes(query) ||
+        m.category.toLowerCase().includes(query)
+      );
+
+      resultsContainer.innerHTML = matches.map(m => `
+        <div style="padding: 6px; border-bottom: 1px solid #333; display:flex; justify-content:space-between; align-items:center;">
+          <span><strong>${m.title}</strong> (${m.vj})</span>
+          <button class="btn btn-pink" style="padding: 2px 6px; font-size:10px;" onclick="watchMovie('${m.title}', 'online')">Play</button>
+        </div>
+      `).join('');
+    }
+
+    // Watch Online & Download Offline (20GB storage limit = 20 movie downloads)
+    function watchMovie(title, mode) {
+      if (limitExceeded) {
+        document.getElementById('subBanner').style.display = 'block';
+        alert("Free movie downloads/streaming paused! You exceeded 20GB of storage online. Please subscribe for UGX 1,500/Month or wait 12 hours.");
+        return;
+      }
+
+      if (mode === 'offline') {
+        downloadedGB += 1; // Each movie contains 1GB of storage
+        document.getElementById('dataUsageDisplay').innerText = `Downloaded: ${downloadedGB} / 20 GB (1GB per movie)`;
+
+        if (downloadedGB >= 20) {
+          limitExceeded = true;
+          document.getElementById('subBanner').style.display = 'block';
+          alert("Storage Limit Reached: You downloaded 20GB of movies online. Free access is paused for 12 hours unless subscribed for 1,500 UGX/Month.");
+
+          // Automatic 12-hour reset timer (43,200,000 ms)
+          resetTimer = setTimeout(() => {
+            limitExceeded = false;
+            downloadedGB = 0;
+            document.getElementById('subBanner').style.display = 'none';
+            document.getElementById('dataUsageDisplay').innerText = `Downloaded: 0 / 20 GB (1GB per movie)`;
+            alert("12 Hours are over! Your free downloads have been restored.");
+          }, 43200000);
+        } else {
+          alert(`Downloading "${title}" for offline viewing! (1GB used. Total downloaded: ${downloadedGB}GB / 20GB)`);
+        }
+      } else {
+        alert(`Streaming "${title}" online in Luganda!`);
+      }
+    }
+
+    // Share Web to another user
+    function shareWebsite(movieTitle) {
+      if (navigator.share) {
+        navigator.share({
+          title: 'Mukgowi Movies',
+          text: `Watch ${movieTitle} in Luganda on Mukgowi platform!`,
+          url: window.location.href
+        }).catch(console.error);
+      } else {
+        navigator.clipboard.writeText(window.location.href);
+        alert("Mukgowi Website Link copied to clipboard! Share it with another user.");
+      }
+    }
+
+    // Administrator Upload Portal (Auto-syncs new market movies)
+    function adminSyncMovie(e) {
+      e.preventDefault();
+      const title = document.getElementById('adminTitle').value;
+      const category = document.getElementById('adminCategory').value;
+      const vj = document.getElementById('adminVj').value;
+      const type = document.getElementById('adminType').value;
+      const poster = document.getElementById('adminPoster').value;
+
+      const syncedMovie = {
+        id: movieDatabase.length + 1,
+        title: title,
+        vj: vj,
+        category: category,
+        type: type,
+        poster: poster || `https://via.placeholder.com/200x260/0088ff/ffffff?text=${encodeURIComponent(title)}`
+      };
+
+      movieDatabase.unshift(syncedMovie);
+      renderCatalog(movieDatabase);
+      closeModal('adminModal');
+      alert(`Success: "${title}" uploaded by Administrator and automatically synced on the market!`);
+    }
+
+    // WhatsApp Message Dispatch (Contacts remain hidden)
+    function sendWhatsApp() {
+      const msg = document.getElementById('waMsg').value;
+      if (!msg) return;
+
+      const encoded = encodeURIComponent(msg);
+      window.open(`https://wa.me/256${hiddenAdminContact.substring(1)}?text=${encoded}`, '_blank');
+      closeModal('whatsappModal');
+      document.getElementById('waMsg').value = '';
+    }
+
+    // Initial Catalog Display
+    renderCatalog(movieDatabase);
+  </script>
+</body>
+</html>
